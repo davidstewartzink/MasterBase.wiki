@@ -1,3 +1,5 @@
+The first thing to understand is that in the past twenty years hard disks (as opposed to SSDs) have gotten a lot faster at transferring data but not much faster at finding data. So a 1994 hard disk might be able to retrieve 200 objects that were 500 bytes in a single second, whereas an equivalent 2014 hard disk would be able to retrieve either 250 objects that were 500 bytes or 200 objects that were 200,000 bytes. In slightly more detail, [[disks are really slow]].
+
 **DISKS ARE REALLY SLOW**
 
 **NOTO BENE** all of the numbers below are "as I remember or imagine them": one of my first tasks will be to get accurate numbers for modern systems — retrospective numbers for 1994 systems will remain a little harder to determine.
