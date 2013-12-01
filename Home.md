@@ -2,6 +2,8 @@ Welcome to the MasterBase wiki!
 
 There are a plethora of database solutions in the air these days, none of which seem to satisfy my particular needs, none of which seem completely adequate to my partner's needs, and very few of which show convincing evidence of having been developed by knowledgable and experienced database developers. **MasterBase** answers questions and challenges that do not seem to be answered by existing solutions.
 
+[[Why me? And Ruminations.]]
+
 * **Simple and Scalable** — provides a single API covering cases from _tiny_ in-memory DBs to _huge_ mega-peta-byte distributed DBs, so that small systems can scale larger and larger without complete re-architecture.
 * **Layered APIs**: The lowest level APIs (Modules) must scale smoothly from _tiny_ to _huge_ before any great concern will be devoted to higher level APIs — such as query languages. An application can act at the lowest level which is appropriate for its specific needs, avoiding the inevitable overhead of intervening layers.
 * **Case-wise Performant**: Generic DB solutions compete with each other for performance bragging rights, however for any particular case an optimized and customized solution will generally out-perform them by orders of magnitude. **MasterBase** provides a toolkit for creating performant solutions.
