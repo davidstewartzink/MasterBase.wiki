@@ -11,3 +11,5 @@ There are a plethora of database solutions in the air these days, none of which 
 When we discuss _regimes_, _domains_, or _cases_ there can be many things to which we refer; but primarily we mean to distinguish differentiators such as the following:
 * **In Memory Ephemeral** versus **In Memory Persistent**: Persistent data implies some sort of "write to storage", which will obviously take more time than not writing to storage, and thus may reduce performance. There is no reason to assume a significant performance reduction provided the rate of updates can be supported by the storage bandwidth.
 * **In Memory** versus **Larger Than Memory**: An "In Memory" DB should have significantly faster performance versus random reads than a "Larger Than Memory" DB, since it would never need to access the disk. However localized access to a "smaller than memory" working set should produce comparable performance.
+
+[[In Progress]]
