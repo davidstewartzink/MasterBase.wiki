@@ -12,6 +12,12 @@ I can easily describe the data structures involved, but trying to find the exact
 
 Later I went to work for a startup which was eventually named Walmart. Well, technically it was eventually named VUDU, which was purchased by Walmart. VUDU is a streaming movie service, which was originally P2P. On the original VUDU set-top-box product I wrote a specialized database which contained all the movie and actor data and was used to support the exemplary performance of the VUDU STB UI. This was a box with a SATA-I drive, a 300MHz CPU and a *total* of only 128 MB of RAM, most of which was used by the H.264 decoder and only about 10MB were available to the DB system. There would typically be 30,000 movies and 180,000 actors. The most complex query would be if you were on the "Browse Movies" page and you had imposed filters such as "Only G Rated" and then you changed the sort order: we'd need to find the first seven movies that were G rated and fetch synopses, titles, some extra data, and special thumbnail posters. With my system that was reduced to seven or eight disk accesses.
 
+In between those last two I wrote the storage subsystem for a Mail system, a Unix drop-in replacement for Windows's Exchange and bits of Active Directory. This led to my helping reverse-engineer the various Exchange and Active Directory wire protocols; even worse, I had to support IMAP. I do not like to think about those days.
+
 * **RUMINATIONS**
 
-Where I wrote "seven or eight disk accesses" above, I remembered how difficult it can be explaining the relevant concepts to people without much experience with [[optimizing disk access]].
+The point of an application is to somehow affect hardware, whether it is to make marks on a disk, draw pretty pictures on a screen, send messages to some remote system. But the most optimized hardware updates can be sabotaged by slow running code — you need to understand how to [[make programs run fast]] — just as the fastest code can be held up by poor practices with the hardware. And even when your code and your interfaces with the world outside your code are near optimal, you need to remember that [[the OS is not your friend]]. When performance matters, you just don't have any friends.
+
+Where I wrote "seven or eight disk accesses" above, I remembered how difficult it can be explaining the relevant concepts to people without much experience with [[optimizing disk access]], or even [[understanding disk accesses]], as for instance what the differences are between files and partitions.
+
+Disks are the slowest thing you often need to interact with, but the network is the least reliable. I mean, after users, of course. You may find this a little helpful to [[Understand Network Issues]].
