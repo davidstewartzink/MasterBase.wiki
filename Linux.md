@@ -19,4 +19,13 @@ Glad you asked. Linux has something called a "directory cache" or "dcache", it's
 Here is a quotation from the Linux kernel, v3.12.2, dcache.c:
 > "This is the single most critical data structure when it comes to the dcache: the hashtable for lookups. Somebody should try to make this good - I've just made it work."
 
-In case you're wondering: the linux kernel is full of these gems, and many real (and often obvious) bugs.  Here's a funny thing about bugs in the Linux kernel: the one you actually care about, the one you're using, is old — often months old. It's full of bugs, but they don't matter because all development is on the current version of the kernel. The buggy device driver or module you're having trouble with has been replaced with an entirely new rewrite, with completely new bugs.
+In case you're wondering: the linux kernel is full of these gems, and many real (and often obvious) bugs.  Here's a funny thing about bugs in the Linux kernel: the kernel you actually care about, the one you're using, is old — often months old, or if you're working on an actual commercial product: years. It's full of bugs, but they don't matter because all development is on the current version of the kernel. The buggy device driver or module you're having trouble with has been replaced with an entirely new rewrite, with completely new bugs. But don't worry: Linux is always getting better.
+
+**OR LET'S TALK ABOUT TUX**
+A long time ago Microsoft IIS and Apache were competing web servers. IIS was the faster because it was well written and ran on a competently written low-level OS (written by the VMS people) and Apache was faster, well, because Linux. Because open source. Because religion. So one day Microsoft got fed up and paid people to test the two systems against each other. Microsoft paid, because testers expect to get paid, and because where exactly was Linux™ and Free Software™ going to get any money?
+
+Anyways it turned out IIS was a lot faster than Apache. The Linux/Apache (RedHat) people cried "FOUL!" because crying is their game, and they were allowed a rematch, but this time RedHat people tuned up the Apache/Linux solution to within an inch of its life.
+
+IIS was still a ton faster, because Apache is a pig, and because Linux was a pig (it's gotten a bit better).
+
+Now the truly fun part comes in: At the time, the Evil Empire (Microsoft) was getting a lot of pressure and bad press because they incorporated the IE browser directly into the operating system. The Linux community successfully managed to beat IIS's performance by — drumroll — incorporating a web-server (Tux) directly into the kernel. **Thus proving pretty conclusively that Linux could not support high-performance user-space network applications.**
