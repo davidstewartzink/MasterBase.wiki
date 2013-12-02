@@ -18,4 +18,5 @@ Glad you asked. Linux has something called a "directory cache" or "dcache", it's
 
 Here is a quotation from the Linux kernel, v3.12.2, dcache.c:
 > "This is the single most critical data structure when it comes to the dcache: the hashtable for lookups. Somebody should try to make this good - I've just made it work."
+
 In case you're wondering: the linux kernel is full of these gems, and many real (and often obvious) bugs.  Here's a funny thing about bugs in the Linux kernel: the one you actually care about, the one you're using, is old — often months old. It's full of bugs, but they don't matter because all development is on the current version of the kernel. The buggy device driver or module you're having trouble with has been replaced with an entirely new rewrite, with completely new bugs.
