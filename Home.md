@@ -20,4 +20,9 @@ When we discuss _regimes_, _domains_, or _cases_ there can be many things to whi
 * **User Transactions** On any transactional database "beginning a transaction then selecting data from every row" freezes the entire database until the transaction is either committed or rolled back; if the transaction is
 within the control of a user process, that may well be "never". One way to avoid this form of deadlock is "programmer education", a notoriously unreliable mechanism. Another way is to deny programmers that sort of low level control over transactions.
 
+**Surveying the Competitive Landscape**
+
+TL,DRs
+* **[[GFS — Google File System]]** Surprisingly poor performance.
+
 [[In Progress]]
