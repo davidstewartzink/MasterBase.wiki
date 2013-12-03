@@ -35,6 +35,23 @@ Since the switch represents another single-point-of-failure (after the master; s
 
 **TL;DR** GFS is not really an example of a high-throughput system but rather represents the typical intersection of the two curves of moderate capability and diminished expectation.
 
+**BIZARRE CONTRASTS plus a SIMPLE TRANSLATION**
+
+*GFS is GrrrrrrrATE!*
+> All in all, the report card on GFS nearly 10 years later seems positive. There have been problems and shortcomings, to be sure, but there's surely no arguing with Google's success and GFS has without a doubt played an important role in that. What's more, its staying power has been nothing short of remarkable given that Google's operations have scaled orders of magnitude beyond anything the system had been designed to handle, while the application mix Google currently supports is not one that anyone could have possibly imagined back in the late '90s.
+Still, there's no question that GFS faces many challenges now. For one thing, the awkwardness of supporting an ever-growing fleet of user-facing, latency-sensitive applications on top of a system initially designed for batch-system throughput is something that's obvious to all.
+
+*GFS BITES!*
+> Still, there are some at Google who wonder whether that was the right call if only because people can sometimes obtain different data in the course of reading a given file multiple times, which tends to be so strongly at odds with their whole notion of how data storage is supposed to work.
+> Client failures have a way of fouling things up. Basically, the model in GFS is that the client just continues to push the write until it succeeds. If the client ends up crashing in the middle of an operation, things are left in a bit of an indeterminate state.
+Early on, that was sort of considered to be OK, but over time, we tightened the window for how long that inconsistency could be tolerated, and then we slowly continued to reduce that. Otherwise, whenever the data is in that inconsistent state, you may get different lengths for the file. That can lead to some confusion.
+
+So they added the RecordAppend method to enable multiple writers to append to the same log, *BUT*:
+> There were even situations where you could get the data in a different order. It might appear multiple times in one chunk replica, but not necessarily in all of them. If you were reading the file, you could discover the data in different ways at different times. At the record level, you could discover the records in different orders depending on which chunks you happened to be reading.
+
+*SMPL XLATION*
+GFS was terrible, but it did not kill the company. We are in the midst of a huge rewrite which is going to fix everything.
+
 **GFS DESIGN**
 
 GFS (2003) is a lot like a standard Unix file-system, with the following hacks:
@@ -42,8 +59,28 @@ GFS (2003) is a lot like a standard Unix file-system, with the following hacks:
 * 64 MB blocks — trying to escape the disk-seek problem; also shrinks file metadata.
 * Entire directory & inode structure stored on single master — simple design, terrible contention issues.
 * Master's data is not persistent: at startup chunk servers attach to it and report their contents; at restart data is retrieved from Master replicas.
+* Only one client allowed to write to a file at one time.
+* BUT, added RecordAppend to work around the one-client-at-a-time limitation. BUT, RecordAppend sucks and it is recommended that applications co-ordinate their own single-writer to meet their own needs.
 * Three level hierarchy:
 
 1. GFS Client: contacts master & gets file chunk locations (a mapping of byte ranges in the file to chunk server IDs); then contacts chunk servers directly.
 * GFS Master: Maintains directory, and chunk mapping; assigns new chunks to chunk servers, other management tasks.
 * GFS Chunk Server: maintains assigned chunks, services client requests, replicates new chunk data to assigned chunk replicas.
+
+**GFS Design Commentary**
+
+*Potential Issues:* these may not be real issues, but I do not understand yet why they would not be.
+
+* **Masters and Replicas:** The master logs important actions and forwards those logs to replicas which duplicate the master's data. Upon the master's restart the data is retrieved from the replicas and used to initialize the master.
+There are really only two options: the master waits for the replicas to confirm receipt of log data, or the master does not wait.
+If the master does not wait for confirmed receipt, then log entries can be lost (presumably in the operating system's outgoing IP buffers, though there are other options) upon a master restart. Presumably log entries were important; for instance when a new chunk is allocated for a file and replicas assigned, if that log information were lost then a different client could cause a new chunk to be allocated once again on different chunk servers, and the system could have two chunks representing the same byte range.
+If the master waits for confirmed receipt, then any sort of issue with a replica of the master could block the entire system; i.e. the locus of triggering a single point of failure is triplicated.
+
+* **The Master and the Directory** If the directory is initialized by all chunk servers reporting which chunks they are responsible for, then there is no direct record of the proper sizes of files.
+If by happenstance all three (usually) chunk servers maintaining replicas of the last chunk of a file were to be partitioned, slow coming up, or otherwise unavailable, then the system would not know that there was additional data in the file. Clients reading data could believe they had read all the data; clients appending data could duplicate an already existing byte range.
+Note that the system could be restarted later and both copies of the byte range become active.
+
+* **The Master Directory and the Reliable File Store** If GFS were a reliable file store, it seems like the simplest way to maintain the directory would be to store it in GPS.
+A typical mechanism would be to log changes as a file, then upon some trigger to start a new log file at the same time that one (or more) of the replicas create a new file representing the entire state of the directory. Then accurate directory recovery becomes a matter of restoring the most recent state and applying subsequent logs.
+
+*General Comments*
