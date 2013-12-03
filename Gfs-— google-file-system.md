@@ -1,0 +1,6 @@
+There's a 2003 paper which describes it in detail: [Original GFS Paper (2003)](http://research.google.com/archive/gfs.html), and then a 2009 Q&A about its evolution: [ACM Q&A: Kirk McKusick and Sean Quinlan](http://queue.acm.org/detail.cfm?id=1594206)
+
+It's interesting to compare the claims in the original paper with the claims in the Q&A. Obviously GFS was forced to evolve over time. For instance, in the original paper they tend to crow about their originality in addressing issues, and then defend obscure decisions such as "single master". They are proud to serve 100s of TB from their largest cluster:
+> The file system has successfully met our storage needs. It is widely deployed within Google as the storage platform for the generation and processing of data used by our ser- vice as well as research and development efforts that require large data sets. The largest cluster to date provides hun- dreds of terabytes of storage across thousands of disks on over a thousand machines, and it is concurrently accessed by hundreds of clients.
+
+By the time of the later Q&A [[In Progress]]
