@@ -41,8 +41,9 @@ GFS (2003) is a lot like a standard Unix file-system, with the following hacks:
 * Implemented in User Space — easy enough since it is a network file system.
 * 64 MB blocks — trying to escape the disk-seek problem; also shrinks file metadata.
 * Entire directory & inode structure stored on single master — simple design, terrible contention issues.
+* Master's data is not persistent: at startup chunk servers attach to it and report their contents; at restart data is retrieved from Master replicas.
 * Three level hierarchy:
 
 1. GFS Client: contacts master & gets file chunk locations (a mapping of byte ranges in the file to chunk server IDs); then contacts chunk servers directly.
-1. GFS Master: Maintains directory, and chunk mapping; assigns new chunks to chunk servers, other management tasks.
-1. GFS Chunk Server: maintains assigned chunks, services client requests, replicates new chunk data to assigned chunk replicas.
+* GFS Master: Maintains directory, and chunk mapping; assigns new chunks to chunk servers, other management tasks.
+* GFS Chunk Server: maintains assigned chunks, services client requests, replicates new chunk data to assigned chunk replicas.
