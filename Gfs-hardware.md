@@ -1,6 +1,7 @@
-This is taken from: [Computer Architecture, Fifth Edition: A Quantitative Approach](https://www.inkling.com/read/computer-architecture-hennessy-5th/chapter-6/section-6-7)
+This is taken from: [Computer Architecture, Fifth Edition: A Quantitative Approach](https://www.inkling.com/read/computer-architecture-hennessy-5th/chapter-6/section-6-7):
 
 Compute nodes and storage nodes. Compute nodes have:
+
 1. 8 * 1-GB DDR2 DRAM at 533 MHz.
 1. 2 * Dual-core 2.2 GHz AMD Opteron CPUs.
 1. 1 * 1-Gbps ethernet uplink.
@@ -8,6 +9,7 @@ Compute nodes and storage nodes. Compute nodes have:
 1. Require 1 slot.
 
 Storage nodes substitute:
+
 1. 2 * 1-Gbps ethernet uplink. (A 2nd NIC because "12 disks can saturate a 1 Gbps NIC." In actual fact a single disk can use 0.9 Gbps if used correctly.)
 1. 12 * 1-TB Sata-2 Disk.
 1. Require 2 slots.
