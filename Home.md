@@ -23,6 +23,11 @@ within the control of a user process, that may well be "never". One way to avoid
 **Surveying the Competitive Landscape**
 
 TL,DRs
-* **[[GFS — Google File System]]** Surprisingly poor performance.
+* **[[GFS — Google File System]]** Surprisingly poor performance. Unreliable. Google survived it and prospered, therefore everyone wants to use it, except Google.
+* **[[In Progress]]**
 
 [[In Progress]]
+
+**Proposals**
+
+* **[[MBRFC 1]]** Start fleshing out requirements and related nonsense.
