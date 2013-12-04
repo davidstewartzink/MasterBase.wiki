@@ -5,13 +5,13 @@ Compute nodes and storage nodes. Compute nodes have:
 1. 8 * 1-GB DDR2 DRAM at 533 MHz.
 1. 2 * Dual-core 2.2 GHz AMD Opteron CPUs.
 1. 1 * 1-Gbps ethernet uplink.
-1. 1 * 1-TB Sata-2 Disk. (Why a disk at all? GFS sucks...)
+1. 1 * 1-TB SATA Disk. (Why a disk at all? GFS sucks...)
 1. Require 1 slot.
 
 Storage nodes substitute:
 
 1. 2 * 1-Gbps ethernet uplink. (A 2nd NIC because "12 disks can saturate a 1 Gbps NIC." In actual fact a single disk can use 0.9 Gbps if used correctly.)
-1. 12 * 1-TB Sata-2 Disk.
+1. 12 * 1-TB SATA Disk.
 1. Require 2 slots.
 
 Some combination adding up to 40 slots are linked together into a "rack" sharing a 48-port Rack Switch. The Rack Switch then sends 2 to 8 * 1-Gbps uplinks to the Array Switch which has 480 * 1-Gbps ports handling racks, and a "few" 10-Gbps ports connecting to twinned Data-Container routers (These data centers are housed in shipping containers). A single Data Container holds 29 racks, which you'd think would only use 232 of the Array Switch ports even if every rack used 8 uplinks. Oh well.
