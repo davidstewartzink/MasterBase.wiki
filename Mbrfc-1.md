@@ -22,7 +22,15 @@ In fact the metadata issue is intense enough and of small enough utility that pe
 
 **Rationale** Presumably we are giving to have objects so large they are not stored on single servers; not to mention we are going to have servers fail in action; while the protocol to switch to a new server to continue your work uninterrupted may be well defined, we don't want every client to need to know it in detail. Also, a client that knows is interrupted. It is especially complex when fetching blocks or streaming from very large objects. So we will need to provide library that internal clients can use to get correct access; and a gateway that external clients can use to get correct access (because the cost of re-establishing or switching connections for external clients is very high).
 
+* **ASSUMPTION** Any File System layer should be Posix compliant. I think — since I haven't looked up what that means.
 
+**Rationale** I'm tired of the blindly repeated crap found in documentations such as they for GFS and HDFS (Hadoop):
+
+> HDFS is not fully POSIX-compliant, because the requirements for a POSIX file-system differ from the target goals for a Hadoop application. The tradeoff of not having a fully POSIX-compliant file-system is increased performance for data throughput and support for non-POSIX operations such as Append.
+
+If supporting the O_APPEND flag (or `fopen(,"a")`) means POSIX noncompliance, then I have never used a POSIX system and don't need to. This is what I call, "not actually solving the problems" or "just punting". Besides, POSIX compliance could be a selling point. And the POSIX `FILE*` api could be a good model.
+
+***
 
 **SPACER —— PLEASE IGNORE**
 
