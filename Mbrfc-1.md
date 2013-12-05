@@ -4,12 +4,6 @@ Start by attempting to describe the all-in-one, all-things-to-all-developers Sca
 
 **API STUFF API STUFF API STUFF**
 
-* **ASSUMPTION** There is no point to this project if it cannot store yottabyte objects or larger with appropriate provisioning.
-
-**Rationale** The big guys support Yottabytes (IBM's GPFS). Opposing this proposal, 2^63 is only 9 exabytes, and it is not clear that there is any rationale _beyond bragging_ that justifies yottabytes. A yottabyte is 1M exabytes; an exabyte is 1M terabytes. A yottabyte is 250,000,000,000 4TB disks. It is possible that Google's total storage is around 5M disks, so somewhere from 5 exabytes to 20 EB total storage, not counting tape backups.
-
-**Derived** Not only must we store enormous objects and allow access to them in scaled time, but we need to support enormous networks of storage and handle access to individual objects in transparently fast time. The tricky part is verifying this without getting caught (hacking Google's network and using their installed base).
-
 * **ASSUMPTION** One of the most basic network services must be a KV (key-value) store, with no limits on keys or values, with the ability to access portions of values (by byte-range and possibly other ways).
 
 **Rationale** It's not Insanely Huge™ if there are any limits. Just saying. But very large objects need to be accessible either as blocks, or with a streaming interface, i.e. get bytes, get more bytes, oops done.
@@ -28,6 +22,12 @@ In fact the metadata issue is intense enough and of small enough utility that pe
 
 
 **DESIGN STUFF DESIGN STUFF DESIGN STUFF : INTERNALS**
+
+* **ASSUMPTION** There is no point to this project if it cannot store yottabyte objects or larger with appropriate provisioning.
+
+**Rationale** The big guys support Yottabytes (IBM's GPFS). Opposing this proposal, 2^63 is only 9 exabytes, and it is not clear that there is any rationale _beyond bragging_ that justifies yottabytes. A yottabyte is 1M exabytes; an exabyte is 1M terabytes. A yottabyte is 250,000,000,000 4TB disks. It is possible that Google's total storage is around 5M disks, so somewhere from 5 exabytes to 20 EB total storage, not counting tape backups.
+
+**Derived** Not only must we store enormous objects and allow access to them in scaled time, but we need to support enormous networks of storage and handle access to individual objects in transparently fast time. The tricky part is verifying this without getting caught (hacking Google's network and using their installed base).
 
 * **ASSUMPTION** We define a _Cell_ as a network object with a certain amount of bandwidth, that either is composed of smaller cells that interconnect with greater bandwidth or lesser latency, or has no network addressable components. We design our services such that they may be linearly (nearly?) scaled by adding _Cells_, and so that they use the same Protocol at any level.
 
