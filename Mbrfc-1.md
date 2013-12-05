@@ -1,6 +1,6 @@
 MasterBase Request For Comments #1
 
-Start by attempting to describe the all-in-one, all-things-to-all-developers Scalable Database.
+Start by attempting to describe the all-in-one, all-things-to-all-developers Scalable Datastore.
 
 **API STUFF API STUFF API STUFF**
 
@@ -8,7 +8,11 @@ Start by attempting to describe the all-in-one, all-things-to-all-developers Sca
 
 **Rationale** The big guys support Yottabytes (IBM's GPFS). Opposing this proposal, 2^63 is only 9 exabytes, and it is not clear that there is any rationale _beyond bragging_ that justifies yottabytes. A yottabyte is 1M exabytes; an exabyte is 1M terabytes. A yottabyte is 250,000,000,000 4TB disks. It is possible that Google's total storage is around 5M disks, so somewhere from 5 exabytes to 20 EB total storage, not counting tape backups.
 
-**Derived** Not only must we store enormous objects and allow access to them in scaled time, but we need to support enormous networks of storage and handle access to individual objects in transparently fast time.
+**Derived** Not only must we store enormous objects and allow access to them in scaled time, but we need to support enormous networks of storage and handle access to individual objects in transparently fast time. The tricky part is verifying this without getting caught (hacking Google's network and using their installed base).
+
+* **ASSUMPTION** One of the most basic network services must be a KV (key-value) store, with no limits on keys or values, with the ability to access portions of values (by byte-range and possibly other ways).
+
+**Rationale** It's not Insanely Huge™ if there are any limits. Just saying. But very large objects need to be accessible either as blocks, or with a streaming interface, i.e. get bytes, get more bytes, oops done.
 
 * **ASSUMPTION** One of our most basic network services should be a file system, supporting files tiny to huge, writing and reading, creating and deleting, linking and renaming, overwrite versus append modes, directory listing, and some sort of permissions mechanism. Ideally this would be accessible through either network APIs or as a mountable file-system (similar to NFS, AFS, CIFS, etc.). It must provide standard file system guarantees, such as atomic-rename, transactional operations, owner and creation and modification information, etc.
 
@@ -16,13 +20,16 @@ Start by attempting to describe the all-in-one, all-things-to-all-developers Sca
 
 In fact the metadata issue is intense enough and of small enough utility that perhaps it should be punted out of consideration; however it is guaranteed that someone will then implement it using some insane dot-file schema similar to the way Apple metadata was stored on NFS partitions.
 
-* **ASSUMPTION** One of the most basic network services must be a KV (key-value) store, with no limits on keys or values, with the ability to access portions of values (by byte-range and possibly other ways).
+* **ASSUMPTION** We're going to need a proxy, or even two: one linkable library-style, and one gateway-style.
+
+**Rationale** Presumably we are giving to have objects so large they are not stored on single servers; not to mention we are going to have servers fail in action; while the protocol to switch to a new server to continue your work uninterrupted may be well defined, we don't want every client to need to know it in detail. Also, a client that knows is interrupted. It is especially complex when fetching blocks or streaming from very large objects. So we will need to provide library that internal clients can use to get correct access; and a gateway that external clients can use to get correct access (because the cost of re-establishing or switching connections for external clients is very high).
+
 
 
 
 **DESIGN STUFF DESIGN STUFF DESIGN STUFF : INTERNALS**
 
-* **ASSUMPTION** We define a _Cell_ as an network object with a certain amount of bandwidth, that either is composed of smaller cells that interconnect with greater bandwidth or lesser latency, or has no network addressable components. We design our services such that they may be linearly (nearly?) scaled by adding _Cells_.
+* **ASSUMPTION** We define a _Cell_ as a network object with a certain amount of bandwidth, that either is composed of smaller cells that interconnect with greater bandwidth or lesser latency, or has no network addressable components. We design our services such that they may be linearly (nearly?) scaled by adding _Cells_, and so that they use the same Protocol at any level.
 
 A _Cell_ may expose any number of IP addresses or Ports — that doesn't matter — which may offer different services. A NAT / router _may_ be a cell, but only if the bandwidth on a network is greater than the bandwidth between networks. The important point is that _Cells_ affect the network topology in such a way that the optimal high-performance service must take those topological effects into account. Therefore we _must_ have a _Cell_—aware design.
 
