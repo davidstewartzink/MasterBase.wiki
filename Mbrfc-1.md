@@ -24,6 +24,11 @@ In fact the metadata issue is intense enough and of small enough utility that pe
 
 
 
+**SPACER —— PLEASE IGNORE**
+
+This page intentionally left with unimportant text.
+
+***
 
 **DESIGN STUFF DESIGN STUFF DESIGN STUFF : INTERNALS**
 
@@ -37,7 +42,7 @@ In fact the metadata issue is intense enough and of small enough utility that pe
 
 A _Cell_ may expose any number of IP addresses or Ports — that doesn't matter — which may offer different services. A NAT / router _may_ be a cell, but only if the bandwidth on a network is greater than the bandwidth between networks. The important point is that _Cells_ affect the network topology in such a way that the optimal high-performance service must take those topological effects into account. Therefore we _must_ have a _Cell_—aware design.
 
-Bandwidth need only by _effective_; for instance one of two identical networked sub-nets can form a cell if traffic across it does not need encryption when traffic between them does; or if it allows jumbo packets or reduces packet TTL; or a non-standard protocol; or it experiences any other similar effect.
+Bandwidth need only be _effective_; for instance one of two identical networked sub-nets can form a cell if traffic across it does not need encryption when traffic between them does; or if it allows jumbo packets or reduces packet TTL; or a non-standard protocol; or it experiences any other similar effect.
 
 _Alternatively_: A _Cell_ is a group of servers or _Cells_ such that communication within the _Cell_ is preferred (even if only for policy reasons) to equivalent communication out of the _Cell_.
 
