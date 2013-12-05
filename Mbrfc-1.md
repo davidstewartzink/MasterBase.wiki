@@ -14,6 +14,10 @@ Start by attempting to describe the all-in-one, all-things-to-all-developers Sca
 
 In fact the metadata issue is intense enough and of small enough utility that perhaps it should be punted out of consideration; however it is guaranteed that someone will then implement it using some insane dot-file schema similar to the way Apple metadata was stored on NFS partitions.
 
+* **ASSUMPTION** We are going to need some sort of in-system processing language. Something that can operate on our servers to limit network bandwidth needed to perform tasks. Row filters most obviously; row validators, version updaters, column filters, who knows what.
+
+**Rationale** For many tasks closest to home is fastest, and reducing network bandwidth will generally be a priority. If we are just going to reject any row that has all its fields filled out, it is generally better to do that on the server rather than on the client. We want the flexibility associated with a language-based solution. It should be a language such that we can tell things about what is accessed by the function using static analysis. For instance a Row Filter is a function that only accesses row data, and returns a scalar value. If this Row Filter is stored with the table then this value can be stored with the row — generated as needed.
+
 * **ASSUMPTION** We're going to need a proxy, or even two: one linkable library-style, and one gateway-style.
 
 **Rationale** Presumably we are giving to have objects so large they are not stored on single servers; not to mention we are going to have servers fail in action; while the protocol to switch to a new server to continue your work uninterrupted may be well defined, we don't want every client to need to know it in detail. Also, a client that knows is interrupted. It is especially complex when fetching blocks or streaming from very large objects. So we will need to provide library that internal clients can use to get correct access; and a gateway that external clients can use to get correct access (because the cost of re-establishing or switching connections for external clients is very high).
