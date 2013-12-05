@@ -2,7 +2,25 @@ MasterBase Request For Comments #1
 
 Start by attempting to describe the all-in-one, all-things-to-all-developers Scalable Database.
 
-Google has a million servers. Probably only a third of those are storage servers, but that is still a lot. Therefore we need to support up to several million storage servers.
+**API STUFF API STUFF API STUFF**
+
+* **ASSUMPTION** There is no point to this project if it cannot store yottabyte objects or larger with appropriate provisioning.
+
+**Rationale** The big guys support Yottabytes (IBM's GPFS). Opposing this proposal, 2^63 is only 9 exabytes, and it is not clear that there is any rationale _beyond bragging_ that justifies yottabytes. A yottabyte is 1M exabytes; an exabyte is 1M terabytes. A yottabyte is 250,000,000,000 4TB disks. It is possible that Google's total storage is around 5M disks, so somewhere from 5 exabytes to 20 EB total storage, not counting tape backups.
+
+**Derived** Not only must we store enormous objects and allow access to them in scaled time, but we need to support enormous networks of storage and handle access to individual objects in transparently fast time.
+
+* **ASSUMPTION** One of our most basic network services should be a file system, supporting files tiny to huge, writing and reading, creating and deleting, linking and renaming, overwrite versus append modes, directory listing, and some sort of permissions mechanism. Ideally this would be accessible through either network APIs or as a mountable file-system (similar to NFS, AFS, CIFS, etc.). It must provide standard file system guarantees, such as atomic-rename, transactional operations, owner and creation and modification information, etc.
+
+**Rationale** To begin with, if you don't provide this service, someone will implement it on top of your Key-Value store, then complain if they can't make it as efficient as they imagine it should be. Secondly it requires only a few extensions from what the ideal KV store offers — primarily automatic directory listing and some metadata.
+
+In fact the metadata issue is intense enough and of small enough utility that perhaps it should be punted out of consideration; however it is guaranteed that someone will then implement it using some insane dot-file schema similar to the way Apple metadata was stored on NFS partitions.
+
+* **ASSUMPTION** One of the most basic network services must be a KV (key-value) store, with no limits on keys or values, with the ability to access portions of values (by byte-range and possibly other ways).
+
+
+
+**DESIGN STUFF DESIGN STUFF DESIGN STUFF : INTERNALS**
 
 * **ASSUMPTION** We define a _Cell_ as an network object with a certain amount of bandwidth, that either is composed of smaller cells that interconnect with greater bandwidth or lesser latency, or has no network addressable components. We design our services such that they may be linearly (nearly?) scaled by adding _Cells_.
 
@@ -17,6 +35,8 @@ _Alternatively_: A _Cell_ is a group of servers or _Cells_ such that communicati
 Examples of this would include a number of blades inside a blade server; a number of servers in a rack connected to a Rack Switch; a number of racks in a cage connected to a Cage Switch; a number of Cages connected into a Data Center network; a number of Data Centers linked together by the Internet.
 
 This is not the only model, of course. It is easy to configure a Rack Switch to have as much upstream bandwidth as the aggregate of all its downstream bandwidth, as for instance a Rack Switch with 40 * 1-Gbps connections to 40 servers, and 4 * 10-Gbps connections to its Cage Switch. If Servers ever talk to each other, however, some portion of that 40-Gbps link from the Rack Switch to the Array Switch will go unused, and typically it is not provisioned at that level. In any case there will be some level at which this bandwidth disparity holds true for any large installation.
+
+Google has a million servers. Probably only a third of those are storage servers, but that is still a lot. Therefore we need to support up to several million storage servers.
 
 * **ASSUMPTION** Cell Identification (Network Topology) should not be discovered automatically; _Cells_ may be initialized by a discovery process and potential issues of incorrect identification should be detected and reported, but the _Cells_ themselves must be (defined and) managed by IT staff.
 
@@ -33,3 +53,7 @@ This is not the only model, of course. It is easy to configure a Rack Switch to 
 * **ASSUMPTION** Sometimes a Key is a subset of the Value; sometimes they are disjoint.
 
 **Rationale** A file is disjoint from its path name; an RDBMS row includes (typically) its primary key and all index keys as values, but the columns in an RDBMS row get their keys from the table schema.
+
+* **ASSUMPTION** Sometimes keys need to be sortable; sometimes they do not need to be sortable. Keys that do not need to be sorted may be accessed more quickly than keys which need to be sorted, and therefore at least two disjoint storage methods are needed for maximal performance. Probably.
+
+**Rationale** There are so many caveats it may be worth ignoring, but in general something like a hash-table can be more efficient than something like a Patricia-trie or B-Tree or binary search. In fact, the efficiency difference is often vast, especially on large data stores. For typical variable-length textual keys it is difficult to improve on O(log2(N)) behavior, and a hash-table's O(N) performance will always be a large win. In cases where the key-table does not fit into memory, this effect is exaggerated.
